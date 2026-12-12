@@ -12,6 +12,20 @@ pipeline {
                 sh 'cat deployment.yaml'
             }
         }
+        stage('push to github') {
+            steps {
+                sh 'git config --global user.email akeef@piit.us'
+                sh 'git config --global user.name "aakkeeff"'
+                
+                sh 'git add deployment.yaml'
+                sh 'git commit -m "update image tag to $IMAGE_TAG"'
+
+                withCredentials([usernamePassword(credentialsId: 'github', passwordVariable: 'pswd', usernameVariable: 'uname')]) {
+                    sh 'git push https://$uname:$pswd@github.com/$uname/frontend-demo.git main'
+                }
+            }
+        }
+
 
         stage('cleaning workspace') {
             steps {
