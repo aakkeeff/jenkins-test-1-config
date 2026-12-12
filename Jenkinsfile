@@ -5,7 +5,7 @@ pipeline {
     stages {
 
 
-        stage('docker build') {t
+        stage('docker build') {
             steps {
                 sh 'echo $IMAGE_TAG'
             }
