@@ -5,9 +5,11 @@ pipeline {
     stages {
 
 
-        stage('docker build') {
+        stage('update the image tag') {
             steps {
-                sh 'echo $IMAGE_TAG'
+                sh 'cat deployment.yaml'
+                sh 'sed -i 's/frontend-demo.*/frontend-demo:$IMAGE_TAG/g' deployment.yaml'
+                sh 'cat deployment.yaml'
             }
         }
 
