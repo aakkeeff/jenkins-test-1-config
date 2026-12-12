@@ -21,7 +21,7 @@ pipeline {
                 sh 'git commit -m "update image tag to $IMAGE_TAG"'
 
                 withCredentials([usernamePassword(credentialsId: 'github', passwordVariable: 'pswd', usernameVariable: 'uname')]) {
-                    sh 'git push https://$uname:$pswd@github.com/aakkeeff/jenkins-test-1-config.git main'
+                    sh 'git push https://$uname:$pswd@github.com/aakkeeff/jenkins-test-1-config.git HEAD:main'
                 }
             }
         }
