@@ -14,6 +14,6 @@ spec:
     spec:
       containers:
       - name: client
-        image: aakkeeff/frontend-demo:${IMAGE_TAG}
+        image: aakkeeff/frontend-demo:14
         ports:
         - containerPort: 3000
